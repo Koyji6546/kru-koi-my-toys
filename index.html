@@ -638,7 +638,92 @@ main { position:relative; z-index:10; max-width:960px; margin:0 auto; padding:8p
 footer { text-align:center; padding:18px; color:#ccc; font-size:.8rem;
          position:relative; z-index:10; }
 
+/* ══════════════════════════════
+   HOME LANDING PAGE
+══════════════════════════════ */
+.home-welcome {
+  background:linear-gradient(135deg,#ffffff 0%,#fff5fb 100%);
+  border-radius:30px;
+  padding:22px 20px;
+  margin-bottom:20px;
+  text-align:center;
+  box-shadow:0 12px 36px rgba(199,125,255,.18);
+  border:3px solid #ffe0f0;
+  position:relative;
+  overflow:hidden;
+}
+.home-welcome-title {
+  font-size:clamp(1.3rem,4vw,1.8rem);
+  font-weight:700; color:var(--text);
+  margin-bottom:6px;
+}
+.home-welcome-sub {
+  font-size:1rem; color:#888; font-weight:600; margin-bottom:12px;
+}
+.home-greet-btn {
+  background:linear-gradient(135deg,#ff85a1,#c77dff);
+  color:#fff; border:none; border-radius:50px;
+  padding:10px 24px; font-size:1rem; font-weight:700;
+  cursor:pointer; box-shadow:0 5px 16px rgba(255,107,157,.32);
+  transition:all .2s; display:inline-flex; align-items:center; gap:6px;
+}
+.home-greet-btn:hover { transform:scale(1.06); }
+
+.home-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:16px;
+}
+.home-card {
+  background:#fff;
+  border-radius:28px;
+  padding:24px 16px 20px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 10px 28px rgba(0,0,0,.08);
+  border:3px solid transparent;
+  transition:all .28s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+  overflow:hidden;
+}
+.home-card:hover {
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 18px 40px rgba(199,125,255,.25);
+  border-color:var(--pink);
+}
+.home-card-top {
+  position:absolute; top:0; left:0; right:0; height:10px;
+}
+.home-card-icon {
+  width:78px; height:78px; border-radius:24px;
+  margin:4px auto 12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.8rem;
+  box-shadow:0 6px 16px rgba(0,0,0,.1);
+  transition:transform .25s;
+}
+.home-card:hover .home-card-icon { transform:rotate(-6deg) scale(1.1); }
+.home-card-title {
+  font-size:1.3rem; font-weight:700; color:var(--text); margin-bottom:4px;
+}
+.home-card-desc {
+  font-size:.92rem; color:#888; font-weight:600; line-height:1.35;
+}
+.home-card-go {
+  display:inline-block; margin-top:10px;
+  background:#f8f0ff; color:var(--purple);
+  padding:4px 14px; border-radius:50px;
+  font-size:.82rem; font-weight:700;
+}
+.home-card:hover .home-card-go {
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:#fff;
+}
+
 @media(max-width:500px){
+  .home-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+  .home-card { padding:18px 10px 14px; }
+  .home-card-icon { width:64px; height:64px; font-size:2.2rem; }
   .cards-grid { grid-template-columns:repeat(2,1fr); }
   .q-choices  { grid-template-columns:1fr 1fr; }
   .mem-grid   { gap:7px; }
@@ -664,8 +749,9 @@ footer { text-align:center; padding:18px; color:#ccc; font-size:.8rem;
   <div class="hdr-emojis">🎈 ⚽ 🪆 🧸 🚗 🎨</div>
 </header>
 
-<div class="tabs-wrap">
-  <button class="tab-btn active" onclick="showTab('flashcard',this)">📚 Flashcard</button>
+<div class="tabs-wrap" id="tabsWrap" style="display:none;">
+  <button class="tab-btn active" onclick="showTab('home',this)">🏠 หน้าหลัก</button>
+  <button class="tab-btn" onclick="showTab('flashcard',this)">📚 Flashcard</button>
   <button class="tab-btn" onclick="showTab('vocab',this)">🧸 Vocabulary</button>
   <button class="tab-btn" onclick="showTab('song',this)">🎵 Song</button>
   <button class="tab-btn" onclick="showTab('sentence',this)">✏️ Sentences</button>
@@ -677,8 +763,85 @@ footer { text-align:center; padding:18px; color:#ccc; font-size:.8rem;
 
 <main>
 
+<!-- ═══════ HOME LANDING PAGE ═══════ -->
+<section id="home" class="section active">
+  <div class="home-welcome">
+    <div class="home-welcome-title">👩‍🏫 ยินดีต้อนรับสู่ห้องเรียนของครูก้อย 🌸</div>
+    <div class="home-welcome-sub">เลือกหัวข้อที่หนูอยากเรียนรู้ด้านล่างได้เลยนะคะ 💖</div>
+    <button class="home-greet-btn" onclick="speak('Hello students! Welcome to Kru Koi classroom. Let us learn about toys and colors!')">
+      🔊 ฟังครูก้อยทักทาย
+    </button>
+  </div>
+
+  <div class="home-grid">
+    <div class="home-card" onclick="openTopic('flashcard')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#ff6b9d,#c77dff)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#ffe5f0,#f3e8ff)">📚</div>
+      <div class="home-card-title">Flashcard</div>
+      <div class="home-card-desc">บัตรคำใหญ่ๆ พลิกดูคำแปลและฟังเสียง</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+
+    <div class="home-card" onclick="openTopic('vocab')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#4cc9f0,#06d6a0)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#e0f7ff,#e3fff5)">🧸</div>
+      <div class="home-card-title">Vocabulary</div>
+      <div class="home-card-desc">คำศัพท์ของเล่น &amp; สี พร้อมคำอ่าน</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+
+    <div class="home-card" onclick="openTopic('song')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#ffd60a,#fb8500)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#fff9db,#ffe8cc)">🎵</div>
+      <div class="home-card-title">Colors Song</div>
+      <div class="home-card-desc">ร้องเพลงเรื่องสี ทำนองแสนสนุก</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+
+    <div class="home-card" onclick="openTopic('sentence')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#06d6a0,#4cc9f0)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#e3fff5,#e8f4ff)">✏️</div>
+      <div class="home-card-title">Sentences</div>
+      <div class="home-card-desc">ฝึกสร้างประโยค I have a...</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+
+    <div class="home-card" onclick="openTopic('quiz')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#c77dff,#ff6b9d)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#f3e8ff,#ffe5f0)">❓</div>
+      <div class="home-card-title">Quiz</div>
+      <div class="home-card-desc">เกมตอบคำถามชิงดาวแสนสนุก</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+
+    <div class="home-card" onclick="openTopic('memory')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#ff85a1,#fb8500)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#ffe5ec,#fff0e0)">🃏</div>
+      <div class="home-card-title">Memory Game</div>
+      <div class="home-card-desc">เกมเปิดการ์ดจับคู่ฝึกความจำ</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+
+    <div class="home-card" onclick="openTopic('match')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#56cfe1,#7209b7)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#e0fbfc,#f3e8ff)">🔗</div>
+      <div class="home-card-title">Matching</div>
+      <div class="home-card-desc">เกมจับคู่รูปภาพกับคำศัพท์</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+
+    <div class="home-card" onclick="openTopic('spelling')">
+      <div class="home-card-top" style="background:linear-gradient(135deg,#ffd60a,#ff6b9d)"></div>
+      <div class="home-card-icon" style="background:linear-gradient(135deg,#fff9db,#ffe5f0)">🔤</div>
+      <div class="home-card-title">Spelling</div>
+      <div class="home-card-desc">เกมเรียงตัวอักษรสะกดคำ</div>
+      <span class="home-card-go">คลิกเข้าเรียน ➜</span>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════ FLASHCARD ═══════ -->
-<section id="flashcard" class="section active">
+<section id="flashcard" class="section">
   <div class="fc-mode-row">
     <button class="fc-mode-btn active" id="fcmToys"   onclick="setFcMode('toys')">🧸 Toys</button>
     <button class="fc-mode-btn"        id="fcmColors" onclick="setFcMode('colors')">🎨 Colors</button>
@@ -945,11 +1108,19 @@ function showTab(id,btn){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
+  if(btn) btn.classList.add('active');
+  const tw = document.getElementById('tabsWrap');
+  if(tw) tw.style.display = (id==='home') ? 'none' : 'flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='flashcard') speakCurrent();
   if(id==='quiz')   startQuiz();
   if(id==='memory') setupMemory();
   if(id==='match')  setupMatch();
   if(id==='spelling') startSpelling();
+}
+function openTopic(id){
+  const btn = [...document.querySelectorAll('.tab-btn')].find(b=>b.getAttribute('onclick').includes(`'${id}'`));
+  showTab(id, btn);
 }
 
 /* bubbles */
@@ -971,17 +1142,17 @@ function showTab(id,btn){
 ═══════════════════════════ */
 let fcMode='toys', fcPool=[], fcIdx=0, fcFlipped=false;
 
-function setFcMode(m){
+function setFcMode(m, silent=false){
   fcMode=m;
   document.querySelectorAll('.fc-mode-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('fcm'+m.charAt(0).toUpperCase()+m.slice(1)).classList.add('active');
   fcPool = m==='toys'   ? shuffle([...toys]).map(t=>({...t,type:'toy'}))
          : m==='colors' ? shuffle([...cols]).map(c=>({...c,type:'color'}))
          : shuffle([...toys.map(t=>({...t,type:'toy'})), ...cols.map(c=>({...c,type:'color'}))]);
-  fcIdx=0; renderFc();
+  fcIdx=0; renderFc(silent);
 }
 
-function renderFc(){
+function renderFc(silent=false){
   fcFlipped=false;
   document.getElementById('bigFc').classList.remove('flipped');
   const item=fcPool[fcIdx];
@@ -1007,7 +1178,7 @@ function renderFc(){
        <div class="fc-back-thai">${item.thai}</div>`;
 
   document.getElementById('fcCounter').textContent=`${fcIdx+1} / ${fcPool.length}`;
-  renderDots(); speak(item.name);
+  renderDots(); if(!silent) speak(item.name);
 }
 
 function renderDots(){
@@ -1037,7 +1208,7 @@ document.addEventListener('keydown',e=>{
   if(e.key===' ')          flipCard();
 });
 
-setFcMode('toys');
+setFcMode('toys', true);
 
 /* ═══════════════════════════
    VOCABULARY
